@@ -19,6 +19,11 @@ const ENTRY =
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 const outFile = join(outDir, "entry.txt");
 
+// The bounty asks for one short explanation: keep it under 280 characters.
+if (ENTRY.length > 280) {
+  throw new Error(`Entry is ${ENTRY.length} characters, over the 280 limit`);
+}
+
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, ENTRY, "utf8");
 
